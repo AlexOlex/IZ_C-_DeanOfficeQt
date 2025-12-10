@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>980</width><height>720</height></rect></property>
+  <property name="windowTitle"><string>Деканат — Облік студентів та успішності</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_root">
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="tabPosition"><enum>QTabWidget::North</enum></property>
+
+      <!-- =================== Вкладка: ГРУПИ =================== -->
+      <widget class="QWidget" name="tabGroups">
+       <attribute name="title"><string>Групи</string></attribute>
+       <layout class="QVBoxLayout" name="vl_groups">
+        <item>
+         <layout class="QHBoxLayout" name="hl_groups_input">
+          <item><widget class="QLineEdit" name="leGroupCode"><property name="placeholderText"><string>Шифр групи (напр. КН-23)</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnAddGroup"><property name="text"><string>Додати групу</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnDeleteGroup"><property name="text"><string>Видалити вибрану</string></property></widget></item>
+         </layout>
+        </item>
+        <item><widget class="QTableView" name="tvGroups"/></item>
+       </layout>
+      </widget>
+
+      <!-- =================== Вкладка: СТУДЕНТИ =================== -->
+      <widget class="QWidget" name="tabStudents">
+       <attribute name="title"><string>Студенти</string></attribute>
+       <layout class="QVBoxLayout" name="vl_students">
+        <item>
+         <widget class="QGroupBox" name="gb_add_student">
+          <property name="title"><string>Додавання студента</string></property>
+          <layout class="QHBoxLayout" name="hl_add_student">
+           <item><widget class="QLineEdit" name="leRecordBook"><property name="placeholderText"><string>№ залікової</string></property></widget></item>
+           <item><widget class="QLineEdit" name="leStudentName"><property name="placeholderText"><string>ПІБ</string></property></widget></item>
+           <item><widget class="QComboBox" name="cbStudentGroup"/></item>
+           <item><widget class="QPushButton" name="btnAddStudent"><property name="text"><string>Додати</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="hl_student_actions">
+          <item><widget class="QPushButton" name="btnExpelStudent"><property name="text"><string>Відрахувати (помітити неактивним)</string></property></widget></item>
+          <item><widget class="QComboBox" name="cbTransferToGroup"/></item>
+          <item><widget class="QPushButton" name="btnTransferStudent"><property name="text"><string>Перевести до групи</string></property></widget></item>
+         </layout>
+        </item>
+        <item><widget class="QTableView" name="tvStudents"/></item>
+       </layout>
+      </widget>
+
+      <!-- =================== Вкладка: ДИСЦИПЛІНИ =================== -->
+      <widget class="QWidget" name="tabDisciplines">
+       <attribute name="title"><string>Дисципліни</string></attribute>
+       <layout class="QVBoxLayout" name="vl_disciplines">
+        <item>
+         <layout class="QHBoxLayout" name="hl_disc_input">
+          <item><widget class="QLineEdit" name="leDisciplineName"><property name="placeholderText"><string>Назва дисципліни</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnAddDiscipline"><property name="text"><string>Додати</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnDeleteDiscipline"><property name="text"><string>Видалити вибрану</string></property></widget></item>
+         </layout>
+        </item>
+        <item><widget class="QTableView" name="tvDisciplines"/></item>
+       </layout>
+      </widget>
+
+      <!-- =================== Вкладка: ОЦІНКИ =================== -->
+      <widget class="QWidget" name="tabGrades">
+       <attribute name="title"><string>Оцінки</string></attribute>
+       <layout class="QVBoxLayout" name="vl_grades">
+        <item>
+         <layout class="QHBoxLayout" name="hl_grade_input">
+          <item><widget class="QComboBox" name="cbGradeStudent"/></item>
+          <item><widget class="QComboBox" name="cbGradeDiscipline"/></item>
+          <item><widget class="QSpinBox" name="spinGrade"><property name="maximum"><number>100</number></property><property name="minimum"><number>0</number></property><property name="value"><number>60</number></property></widget></item>
+          <item><widget class="QDateEdit" name="dateGrade"><property name="calendarPopup"><bool>true</bool></property></widget></item>
+          <item><widget class="QPushButton" name="btnAddGrade"><property name="text"><string>Додати оцінку</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnDeleteGrade"><property name="text"><string>Видалити вибрану</string></property></widget></item>
+         </layout>
+        </item>
+        <item><widget class="QTableView" name="tvGrades"/></item>
+       </layout>
+      </widget>
+
+      <!-- =================== Вкладка: ЗВІТИ =================== -->
+      <widget class="QWidget" name="tabReports">
+       <attribute name="title"><string>Звіти</string></attribute>
+       <layout class="QVBoxLayout" name="vl_reports">
+        <item>
+         <widget class="QGroupBox" name="gb_student_avg">
+          <property name="title"><string>Середня успішність студента</string></property>
+          <layout class="QHBoxLayout">
+           <item><widget class="QComboBox" name="cbReportStudent"/></item>
+           <item><widget class="QPushButton" name="btnReportStudentAvg"><property name="text"><string>Обчислити</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="gb_group_avg">
+          <property name="title"><string>Середня успішність групи</string></property>
+          <layout class="QHBoxLayout">
+           <item><widget class="QComboBox" name="cbReportGroup"/></item>
+           <item><widget class="QPushButton" name="btnReportGroupAvg"><property name="text"><string>Обчислити</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="gb_underperform">
+          <property name="title"><string>Невстигаючі</string></property>
+          <layout class="QHBoxLayout">
+           <item><widget class="QSpinBox" name="spinUnderThreshold"><property name="minimum"><number>0</number></property><property name="maximum"><number>100</number></property><property name="value"><number>60</number></property></widget></item>
+           <item><widget class="QPushButton" name="btnReportUnderperform"><property name="text"><string>Сформувати список</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item><widget class="QPlainTextEdit" name="txtReport"><property name="readOnly"><bool>true</bool></property></widget></item>
+       </layout>
+      </widget>
+
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <!-- <resources/> -->
+  <!-- <connections/> -->
+ </widget>
+</ui>

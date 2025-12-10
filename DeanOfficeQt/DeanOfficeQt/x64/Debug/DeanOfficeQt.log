@@ -1,0 +1,12 @@
+﻿   Qt/MSBuild: 3.4.1.0
+  Reading Qt configuration (C:/Qt/6.10.1/msvc2022_64/bin/qmake)
+   Qt: 6.10.1
+  uic mainwindow.ui
+  rcc mainwindow.qrc
+  moc mainwindow.h
+   RCC: Warning: No resources in 'D:\DeanOfficeQtTest\DeanOfficeQt\DeanOfficeQt\mainwindow.qrc'.
+  mainwindow.cpp
+  main.cpp
+  qrc_mainwindow.cpp
+  moc_mainwindow.cpp
+  DeanOfficeQt.vcxproj -> D:\DeanOfficeQtTest\DeanOfficeQt\x64\Debug\DeanOfficeQt.exe
